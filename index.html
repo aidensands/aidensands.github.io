@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aiden Sands</title>
+  <meta name="claude:search" content="Personal portfolio of Aiden Sands, a computer science student with a bioinformatics minor. It has a live No-U-Turn Sampler (NUTS, a Hamiltonian Monte Carlo method) drawn on a 3D density surface, with a random-walk Metropolis comparison, animated project figures, a light and dark mode, and an about section.">
+  <meta name="description" content="Aiden Sands: computer science and bioinformatics at the University of Connecticut.">
+  <!-- Link preview. Replace YOUR-USERNAME with your GitHub username. -->
+  <meta property="og:title" content="Aiden Sands">
+  <meta property="og:description" content="Computer science and bioinformatics projects.">
+  <meta property="og:image" content="https://YOUR-USERNAME.github.io/preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script>
+    // Set the theme before the page paints, to avoid a flash.
+    let saved; try { saved = localStorage.getItem('theme'); } catch (e) {}
+    document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<script data-goatcounter="https://YOURCODE.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>
+<body>
+
+  <header class="nav">
+    <a class="brand" href="#top">Aiden Sands</a>
+    <nav>
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <button id="theme" type="button" aria-label="Switch between light and dark mode">◐</button>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div>
+        <h1>Computation for questions in biology and math.</h1>
+        <p>I'm a computer science student with a bioinformatics minor and an undergraduate researcher at the University of Connecticut.</p>
+        <a class="button" href="#projects">See my work</a>
+      </div>
+      <figure class="stage">
+        <canvas id="sampler" role="img" aria-label="A sampler exploring a probability density shown as a 3D surface. Drag to rotate."></canvas>
+        <figcaption>
+          <div class="picker" role="group" aria-label="Target distribution">
+            <button type="button" data-target="gaussian" aria-pressed="false">Correlated</button>
+            <button type="button" data-target="banana" aria-pressed="true">Banana</button>
+            <button type="button" data-target="funnel" aria-pressed="false">Funnel</button>
+            <button type="button" data-target="peaks" aria-pressed="false">Two peaks</button>
+          </div>
+          <div class="picker" role="group" aria-label="Sampler">
+            <button type="button" data-method="nuts" aria-pressed="true">NUTS</button>
+            <button type="button" data-method="metropolis" aria-pressed="false">Random walk</button>
+          </div>
+          <div class="controls">
+            <label><span id="step-label">Step size</span>
+              <input id="step" type="range" min="0.05" max="1" step="0.05" value="0.2">
+              <output id="step-value">0.2</output></label>
+            <label><input id="fast" type="checkbox"> Fast</label>
+            <button id="play" type="button">Pause</button>
+          </div>
+          <code id="stats"></code>
+          <span>Live demo on example distributions. Teal steps go forward in time, purple go backward, red are divergent or rejected. Drag to rotate.</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+
+      <!-- To add a project, copy one whole <article> block and edit it. -->
+      <article class="project">
+        <div class="text">
+          <h3>Bayesian inference of nearest-neighbor parameters</h3>
+          <p>Estimating the parameters of the nearest-neighbor model with Bayesian methods.</p>
+          <p>Using the bpRNA-1m dataset as ground truth i've improved calibration and family specific performance of RNA secondary structure prediction with RNAfold</p>
+          <p class="tags">Bayesian statistics · RNA / DNA thermodynamics</p>
+          <p class="project-links">
+            <a href="https://github.com/aidensands/NearestNeighborBayes">View source</a>
+          </p>
+        </div>
+        <figure>
+          <canvas id="posterior" role="img" aria-label="Histogram of samples from an example posterior"></canvas>
+          <figcaption>Illustration: Metropolis sampling of a toy distribution</figcaption>
+        </figure>
+      </article>
+
+      <article class="project">
+        <div class="text">
+          <h3>Chaotic attractor particle simulation</h3>
+          <p>A particle simulation of chaotic attractors, written in C++.</p>
+          <p>Written with some friends as part of a project, places a strong emphasis on high performance rendering and fast updates using an RK4 integrator for solving differential equations.</p>
+          <p class="tags">C++ · Dynamical systems</p>
+          <p class="project-links">
+            <a href="https://github.com/aidensands/strange-attractors">View source</a>
+          </p>
+        </div>
+        <figure>
+          <canvas id="rossler" role="img" aria-label="The Rossler attractor"></canvas>
+          <figcaption>Illustration: the Rössler attractor</figcaption>
+        </figure>
+      </article>
+
+      <article class="project">
+        <div class="text">
+          <h3>Rust wrapper for RNAfold</h3>
+          <p>A Rust interface to RNAfold, the RNA secondary structure predictor.</p>
+          <p>I wanted to learn how to write rust, so I learned how to interface with existing C++ code and write my own multithreaded CLI wrapper around the ViennaRNA one</p>
+          <p class="tags">Rust · RNA structure</p>
+          <p class="project-links">
+            <a href="https://github.com/aidensands/PI-RNAFold">View source</a>
+          </p>
+        </div>
+        <figure>
+          <canvas id="arcs" role="img" aria-label="Arc diagram of an example RNA structure"></canvas>
+          <figcaption>Illustration: arc diagram of an example structure</figcaption>
+        </figure>
+      </article>
+
+      <article class="project">
+        <div class="text">
+          <h3>Optimal k finder for clustering</h3>
+          <p>A tool for choosing the number of clusters, k, in a dataset.</p>
+          <p>I built this tool to assist me with some unsupervised learning tasks with no ground truth. It uses four metrics and provides useful information on best-fitting k-values</p>
+          <p class="tags">Clustering · Data analysis</p>
+          <p class="project-links">
+            <a href="https://github.com/aidensands/K-Finder">View source</a>
+          </p>
+        </div>
+        <figure>
+          <canvas id="elbow" role="img" aria-label="Elbow plot of clustering error against k"></canvas>
+          <figcaption>Illustration: k-means intertia on toy data with 3 clusters</figcaption>
+        </figure>
+      </article>
+    </section>
+
+    <section id="about">
+      <h2>About</h2>
+      <p>
+        I am an undergraduate researcher studying computer science and bioinformatics at the University of Conneciticut.
+        I'm also a member of the Efficient Learning and Graph Algorithm Techniqus for Omics (EL GATO) lab.
+        I have experience with scaleable data pipelines, HPC computing, time series analysis, and machine learning. I'm always looking
+        for opportunities to learn new skills and apply my current ones to existing problems.
+      </p>
+
+      <p class="links">
+        <a href="mailto:aiden.sands@uconn.edu">aiden.sands@uconn.edu</a>
+        <a href="https://github.com/aidensands">GitHub</a>
+      </p>
+
+    </section>
+  </main>
+
+  <footer>Aiden Sands</footer>
+  <script src="figures.js"></script>
+  <script type="module" src="hero.js"></script>
+</body>
+</html>
